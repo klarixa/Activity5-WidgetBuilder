@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Widget Builder - Reusable Components</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🧩 API Widget Builder</h1>
+            <p>Build interactive widgets with real API data</p>
+        </header>
+
+        <div class="widget-selector">
+            <h2>Choose Your Widget Adventure</h2>
+            <div class="widget-options">
+                <div class="widget-option" data-widget="weather">
+                    <div class="widget-icon">🌤️</div>
+                    <h3>Weather Dashboard</h3>
+                    <p>Real-time weather data for any city</p>
+                    <button class="btn btn-primary" onclick="loadWidget('weather')">See Weather</button>
+                </div>
+
+                <div class="widget-option" data-widget="pokemon">
+                    <div class="widget-icon">🔴</div>
+                    <h3>Pokemon Explorer</h3>
+                    <p>Search and explore Pokemon data</p>
+                    <button class="btn btn-primary" onclick="loadWidget('pokemon')">See Pokemon</button>
+                </div>
+
+                <div class="widget-option" data-widget="animalFacts">
+                    <div class="widget-icon">🐾</div>
+                    <h3>Animal Gallery</h3>
+                    <p>Cute photos and facts about animals</p>
+                    <button class="btn btn-primary" onclick="loadWidget('animalFacts')">See Animals</button>
+                </div>
+
+                <div class="widget-option" data-widget="quotes">
+                    <div class="widget-icon">💭</div>
+                    <h3>Daily Inspiration</h3>
+                    <p>Random quotes and motivational content</p>
+                    <button class="btn btn-primary" onclick="loadWidget('quotes')">See Quotes</button>
+                </div>
+
+                <div class="widget-option" data-widget="globalNews">
+                    <div class="widget-icon">🌐</div>
+                    <h3>Global News Explorer</h3>
+                    <p>Live headlines from your chosen country</p>
+                    <button class="btn btn-primary" onclick="loadWidget('globalNews')">See News</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="widgetContainer" class="widget-container" style="display: none;">
+            <div class="widget-header">
+                <h2 id="widgetTitle">Widget Title</h2>
+                <div class="widget-controls">
+                    <button onclick="refreshWidget()" class="btn btn-secondary">🔄 Refresh</button>
+                    <button onclick="closeWidget()" class="btn btn-danger">✕ Close</button>
+                </div>
+            </div>
+
+            <div id="widgetContent" class="widget-content">
+                <!-- Widget content will be dynamically loaded here -->
+            </div>
+
+
+        </div>
+
+        <!-- Multi-Widget Dashboard -->
+        <div id="dashboard" class="dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <h2>🎛️ Widget Dashboard</h2>
+                <div class="dashboard-controls">
+                    <button onclick="addWidgetToDashboard()" class="btn btn-primary">+ Add Widget</button>
+                    <button onclick="clearDashboard()" class="btn btn-outline">Clear All</button>
+                    <button onclick="exportDashboard()" class="btn btn-secondary">💾 Export</button>
+                </div>
+            </div>
+            <div id="dashboardGrid" class="dashboard-grid">
+                <!-- Multiple widgets will be placed here -->
+            </div>
+        </div>
+
+        <!-- Widget Templates (Hidden) -->
+        <div id="widgetTemplates" style="display: none;">
+
+            <!-- Weather Widget Template -->
+            <div class="widget-template" data-widget="weather">
+                <div class="weather-widget">
+                    <div class="weather-main">
+                        <div class="weather-location">
+                            <input type="text" id="weatherCity" placeholder="Enter city name" value="London">
+                            <button onclick="updateWeather()" class="btn btn-sm">Get Weather</button>
+                        </div>
+                        <div id="weatherDisplay" class="weather-display">
+                            <div class="loading">Loading weather data...</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Pokemon Widget Template -->
+            <div class="widget-template" data-widget="pokemon">
+                <div class="pokemon-widget">
+                    <div class="pokemon-search">
+                        <input type="text" id="pokemonName" placeholder="Enter Pokemon name or ID" value="pikachu">
+                        <button onclick="searchPokemon()" class="btn btn-sm">Search</button>
+                        <button onclick="randomPokemon()" class="btn btn-sm btn-secondary">🎲 Random</button>
+                    </div>
+                    <div id="pokemonDisplay" class="pokemon-display">
+                        <div class="loading">Loading Pokemon data...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animal Gallery Widget Template -->
+            <div class="widget-template" data-widget="animalFacts">
+                <div class="animal-widget">
+                    <div class="animal-controls">
+                        <select id="animalType" onchange="updateAnimal()">
+                            <option value="dog">Cute Dogs 🐶</option>
+                            <option value="cat">Funny Cats 🐱</option>
+                            <option value="fox">Wild Foxes 0🦊</option>
+                        </select>
+                        <button onclick="refreshAnimal()" class="btn btn-sm">🔄 New Friend</button>
+                    </div>
+                    <div id="animalDisplay" class="animal-display">
+                        <div class="loading">Finding a cute friend...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quotes Widget Template -->
+            <div class="widget-template" data-widget="quotes">
+                <div class="quotes-widget">
+                    <div class="quotes-controls">
+                        <select id="quoteCategory" onchange="updateQuotes()">
+                            <option value="inspirational">Inspirational</option>
+                            <option value="motivational">Motivational</option>
+                            <option value="life">Life</option>
+                            <option value="success">Success</option>
+                        </select>
+                        <button onclick="getNewQuote()" class="btn btn-sm">New Quote</button>
+                    </div>
+                    <div id="quotesDisplay" class="quotes-display">
+                        <div class="loading">Loading inspirational quote...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global News Widget Template -->
+            <div class="widget-template" data-widget="globalNews">
+                <div class="global-news-widget">
+                    <div class="news-controls">
+                        <select id="newsCountry" onchange="updateGlobalNews()">
+                            <option value="WORLD">🌎 Global</option>
+                            <option value="US">🇺🇸 USA</option>
+                            <option value="GB">🇬🇧 UK</option>
+                            <option value="IN">🇮🇳 India</option>
+                            <option value="AU">🇦🇺 Australia</option>
+                            <option value="CA">🇨🇦 Canada</option>
+                            <option value="DE">🇩🇪 Germany</option>
+                            <option value="FR">🇫🇷 France</option>
+                        </select>
+                        <button onclick="refreshGlobalNews()" class="btn btn-sm">🔄 Refresh</button>
+                    </div>
+                    <div id="globalNewsDisplay" class="news-display">
+                        <div class="loading">Fetching international news...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
